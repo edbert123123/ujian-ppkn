@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis PPKn</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f2f5;
+        padding: 20px;
+    }
+    .quiz-container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 600px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+        text-align: center;
+    }
+    .question {
+        font-weight: bold;
+        margin-top: 20px;
+    }
+    .answer {
+        margin: 5px 0;
+    }
+    button {
+        margin-top: 15px;
+        padding: 10px 15px;
+        border: none;
+        background: #4CAF50;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #45a049;
+    }
+    .result {
+        margin-top: 20px;
+        font-weight: bold;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2>Kuis PPKn</h2>
+    <div id="quiz"></div>
+    <button onclick="checkAnswers()">Periksa Jawaban</button>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+const quizData = [
+    { q: "1. BPUPKI dibentuk oleh siapa?", options: ["Belanda", "Jepang", "Inggris"], correct: 1 },
+    { q: "2. Berapa jumlah anggota BPUPKI?", options: ["62 orang", "63 orang", "64 orang"], correct: 1 },
+    { q: "3. BPUPKI berasal dari lapisan masyarakat apa saja?", options: ["Politisi, tentara, tokoh agama, cendekiawan", "Petani, nelayan, pedagang", "Hanya politisi"], correct: 0 },
+    { q: "4. Hari lahir Pancasila jatuh pada tanggal?", options: ["17 Agustus", "1 Juni", "18 Agustus"], correct: 1 },
+    { q: "5. Dasar negara menurut Soekarno dikenal dengan sebutan?", options: ["Pancasila", "Trisila", "Ekasila"], correct: 0 },
+    { q: "6. Isi Piagam Jakarta pasal pertama berbunyi?", options: ["Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya", "Persatuan Indonesia", "Kemanusiaan yang adil dan beradab"], correct: 0 },
+    { q: "7. Kapan penetapan Pancasila sebagai dasar negara?", options: ["17 Agustus 1945", "18 Agustus 1945", "1 Juni 1945"], correct: 1 },
+    { q: "8. PPKI dibentuk pada tanggal?", options: ["7 Agustus 1945", "1 Juni 1945", "17 Agustus 1945"], correct: 0 },
+    { q: "9. Panitia 9 diketuai oleh?", options: ["Mohammad Hatta", "Soekarno", "Achmad Subardjo"], correct: 1 },
+    { q: "10. Jumlah anggota Panitia 9 adalah?", options: ["8 orang", "9 orang", "10 orang"], correct: 1 },
+    { q: "11. Salah satu anggota Panitia 9 yang bergelar KH adalah?", options: ["KH. Wahid Hasyim", "Abikusno Tjokrosujoso", "Mr. Yamin"], correct: 0 },
+    { q: "12. Mr. Yamin memiliki nama lengkap?", options: ["Muhammad Yamin", "Yamin Subardjo", "Yamin Hatta"], correct: 0 },
+    { q: "13. BPUPKI mengadakan sidang pertama pada tanggal?", options: ["29 Mei 1945", "1 Juni 1945", "22 Juni 1945"], correct: 0 },
+    { q: "14. Sidang BPUPKI kedua membahas?", options: ["Dasar negara", "Rancangan UUD", "Proklamasi"], correct: 1 },
+    { q: "15. Tujuan pembentukan BPUPKI adalah?", options: ["Mempersiapkan kemerdekaan Indonesia", "Membentuk pasukan perang", "Mengatur perdagangan"], correct: 0 },
+    { q: "16. Panitia 9 menghasilkan?", options: ["Piagam Jakarta", "Proklamasi", "UUD 1945"], correct: 0 },
+    { q: "17. Piagam Jakarta dirumuskan pada tanggal?", options: ["22 Juni 1945", "17 Agustus 1945", "1 Juni 1945"], correct: 0 },
+    { q: "18. Presiden pertama RI adalah?", options: ["Soekarno", "Hatta", "Subardjo"], correct: 0 },
+    { q: "19. Wakil presiden pertama RI adalah?", options: ["Soekarno", "Hatta", "Maramis"], correct: 1 },
+    { q: "20. PPKI kepanjangan dari?", options: ["Panitia Persiapan Kemerdekaan Indonesia", "Panitia Pemersatu Kemerdekaan Indonesia", "Panitia Pembela Kemerdekaan Indonesia"], correct: 0 }
+];
+
+function loadQuiz() {
+    const quizContainer = document.getElementById('quiz');
+    quizData.forEach((item, index) => {
+        const questionDiv = document.createElement('div');
+        questionDiv.classList.add('question');
+        questionDiv.innerHTML = item.q;
+        quizContainer.appendChild(questionDiv);
+
+        item.options.forEach((option, i) => {
+            const label = document.createElement('label');
+            label.classList.add('answer');
+            label.innerHTML = `<input type="radio" name="q${index}" value="${i}"> ${option}`;
+            quizContainer.appendChild(label);
+        });
+    });
+}
+
+function checkAnswers() {
+    let score = 0;
+    quizData.forEach((item, index) => {
+        const answer = document.querySelector(`input[name="q${index}"]:checked`);
+        if (answer && parseInt(answer.value) === item.correct) {
+            score++;
+        }
+    });
+    document.getElementById('result').innerHTML = `Skor kamu: ${score} / ${quizData.length}`;
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>
